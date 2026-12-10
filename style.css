@@ -1,0 +1,127 @@
+/* ContractSnap: shared style for help, privacy and terms.
+   Same palette and type as the app ("Paper and pen"): paper ground, ink text, pen blue only for
+   links and small labels, the yellow marker only behind text. Plain on purpose: text and thin
+   lines, like a printed document. No cards, no glow, no gradients. */
+:root {
+  --paper: #F3F1EB;
+  --sheet: #FBFAF6;
+  --fold: #E9E6DD;
+  --ink: #1B1E25;
+  --pencil: #5C5952;
+  --pen: #26409E;
+  --pen-line: rgba(38, 64, 158, 0.3);
+  --marker: #F2DC4B;
+  --hairline: #DDD9CF;
+  --line: #D2CDC2;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 64px; }
+
+/* ── Top bar ────────────────────────────────────────────── */
+.site-header { padding: 28px 0 0; }
+.brand {
+  display: flex; align-items: center; gap: 10px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--pen-line); text-decoration: none;
+}
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+.brand span { color: var(--ink); font-family: "Literata", Georgia, serif; font-size: 19px; font-weight: 600; }
+
+h1 {
+  margin: 36px 0 6px; color: var(--ink); font-family: "Literata", Georgia, serif;
+  font-size: 38px; line-height: 1.15; font-weight: 600; letter-spacing: -0.3px;
+}
+.subtitle { color: var(--pencil); font-size: 14px; margin: 0; }
+
+/* ── Content ────────────────────────────────────────────── */
+h2 {
+  margin: 0 0 10px; color: var(--ink); font-family: "Literata", Georgia, serif;
+  font-size: 22px; line-height: 1.3; font-weight: 600;
+}
+h3 { margin: 22px 0 6px; color: var(--ink); font-size: 15px; font-weight: 600; }
+p { margin: 0 0 12px; }
+strong { color: var(--ink); font-weight: 600; }
+em { font-style: normal; font-weight: 500; }
+ul, ol { padding-left: 22px; margin: 0 0 12px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--pencil); }
+a { color: var(--pen); text-underline-offset: 3px; text-decoration-color: var(--pen-line); word-break: break-word; }
+a:hover { text-decoration-color: var(--pen); }
+
+.lead { margin-top: 28px; font-size: 17px; }
+
+/* The disclaimer: the one sentence on the marker, as in the app. */
+.disclaimer {
+  margin: 16px 0 14px; font-family: "Literata", Georgia, serif; font-size: 17px; line-height: 1.6;
+}
+.disclaimer mark {
+  background: var(--marker); color: var(--ink); padding: 1px 4px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Each part of the page: just a line above it. */
+section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--hairline); }
+.short { color: var(--pencil); }
+
+/* Summary: the same, with a pen-blue line so it is found first. */
+.summary { border-top-color: var(--pen-line); }
+
+/* Table of contents: a plain numbered list. */
+#toc + ol { padding-left: 22px; margin: 4px 0 0; }
+#toc + ol a { color: var(--ink); text-decoration-color: var(--line); }
+#toc + ol a:hover { color: var(--pen); }
+
+/* Tables */
+.table-scroll { overflow-x: auto; margin: 12px 0 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--hairline); padding: 10px 12px 10px 0; text-align: left; vertical-align: top; }
+th { color: var(--pen); font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+
+/* ── Help page ──────────────────────────────────────────── */
+.button {
+  display: inline-block; padding: 12px 20px; border-radius: 14px; text-decoration: none;
+  background: var(--pen); color: var(--sheet); font-weight: 600;
+}
+.button.ghost { background: var(--sheet); color: var(--ink); border: 1px solid var(--line); }
+.button:hover { filter: brightness(1.08); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 10px; }
+
+details { border-bottom: 1px solid var(--hairline); }
+details:first-of-type { border-top: 1px solid var(--hairline); }
+summary {
+  cursor: pointer; list-style: none; color: var(--ink); font-weight: 600; padding: 14px 28px 14px 0; position: relative;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: ""; position: absolute; right: 4px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+  border-right: 2px solid var(--pen); border-bottom: 2px solid var(--pen); transform: rotate(45deg);
+}
+details[open] summary::after { margin-top: -2px; transform: rotate(-135deg); }
+details p, details ul { margin: 0 0 14px; }
+
+/* ── Footer ─────────────────────────────────────────────── */
+.site-footer {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--hairline);
+  color: var(--pencil); font-size: 13px;
+}
+.site-footer nav { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; }
+.site-footer a { color: var(--ink); text-decoration: none; }
+.site-footer a:hover { color: var(--pen); text-decoration: underline; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 32px; }
+}
